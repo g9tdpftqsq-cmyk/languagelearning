@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+
+.homepage {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fdfbf7;
+    background-image: radial-gradient(#e0e0e0 1px, transparent 1px);
+    background-size: 20px 20px;
+    padding: 2rem;
+    font-family: 'Patrick Hand', cursive;
+    position: relative;
+    overflow: hidden;
+}
+
+.homepage-content {
+    text-align: center;
+    max-width: 1000px;
+    width: 100%;
+    z-index: 10;
+}
+
+.hand-drawn-header {
+    margin-bottom: 3rem;
+}
+
+.title {
+    font-size: 3.5rem;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+    font-weight: normal;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+}
+
+.decoration-line {
+    height: 2px;
+    width: 200px;
+    background: #2c3e50;
+    margin: 0 auto 1rem;
+    border-radius: 50% 50% 50% 50% / 2px 2px 2px 2px;
+    transform: rotate(-1deg);
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #7f8c8d;
+}
+
+.player-selection {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.player-card-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.player-card {
+    background: white;
+    border: 2px solid #2c3e50;
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.1);
+    max-width: 300px;
+}
+
+.player-card:hover {
+    transform: translateY(-5px) rotate(1deg);
+    box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.15);
+}
+
+.image-frame {
+    width: 250px;
+    height: 250px;
+    overflow: hidden;
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    border: 2px solid #2c3e50;
+    margin-bottom: 1rem;
+}
+
+.image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.player-card:hover .image-frame img {
+    transform: scale(1.1);
+}
+
+.card-label h2 {
+    font-size: 2rem;
+    color: #2c3e50;
+    margin: 0 0 0.5rem 0;
+}
+
+.learning-badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: #fff3cd;
+    border: 1px solid #2c3e50;
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    font-size: 1.1rem;
+    color: #856404;
+}
+
+.word-preview {
+    background: white;
+    padding: 1rem;
+    border: 1px solid #2c3e50;
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.05);
+    transform: rotate(-2deg);
+    max-width: 200px;
+}
+
+.preview-label {
+    display: block;
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    margin-bottom: 0.25rem;
+}
+
+.preview-word {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #e67e22;
+}
+
+.hidden-word {
+    position: absolute;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    transition: all 0.5s ease;
+    font-size: 1.2rem;
+    user-select: none;
+}
+
+.hidden-word.blurred {
+    filter: blur(8px);
+    opacity: 0.5;
+    background: rgba(0, 0, 0, 0.1);
+    color: transparent;
+}
+
+.hidden-word.revealed {
+    filter: blur(0);
+    opacity: 1;
+    background: white;
+    border: 1px solid #2c3e50;
+    box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+    color: #2c3e50;
+    transform: scale(1.1);
+    z-index: 20;
+}
+
+.hand-drawn-footer {
+    margin-top: 4rem;
+    color: #7f8c8d;
+    font-size: 1.2rem;
+}
+
+.doodles {
+    margin-top: 1rem;
+    font-size: 1.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+    .player-selection {
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .hidden-word {
+        display: none;
+        /* Hide on mobile to prevent clutter */
+    }
+}
