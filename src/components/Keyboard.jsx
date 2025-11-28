@@ -2,15 +2,15 @@ import { useEffect } from 'react';
 import './Keyboard.css';
 
 const GERMAN_LAYOUT = [
-    ['Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O', 'P', 'Ü'],
+    ['Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O', 'P', 'Ü', 'BACKSPACE'],
     ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Ö', 'Ä'],
-    ['ENTER', 'Y', 'X', 'C', 'V', 'B', 'N', 'M', 'ß', 'BACKSPACE']
+    ['Y', 'X', 'C', 'V', 'B', 'N', 'M', 'ß', 'ENTER']
 ];
 
 const DUTCH_LAYOUT = [
-    ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
+    ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'BACKSPACE'],
     ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
-    ['ENTER', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', 'BACKSPACE']
+    ['Z', 'X', 'C', 'V', 'B', 'N', 'M', 'ENTER']
 ];
 
 function Keyboard({ onKeyPress, keyStatus, disabled, player }) {

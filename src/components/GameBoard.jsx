@@ -4,6 +4,7 @@ import { getWordsByLevel as getDutchWords } from '../data/dutchWords';
 import { storage } from '../utils/storage';
 import { getTodayString, getDailyWordIndex, isNewDay } from '../utils/dateUtils';
 import { checkGuess, isValidGuess, getKeyboardStatus } from '../utils/gameLogic';
+import { validGermanWords, validDutchWords } from '../data/validWords';
 import Grid from './Grid';
 import Keyboard from './Keyboard';
 import StatsModal from './StatsModal';
@@ -93,6 +94,18 @@ function GameBoard({ player, onBackToHome }) {
 
         if (!isValidGuess(currentGuess)) {
             showMessage('Ongeldig woord!');
+            triggerShake();
+            return;
+        }
+
+        // Check against dictionary
+        const validList = player === 'nino' ? validGermanWords : validDutchWords;
+        // Also allow words from our learning list just in case
+        const learningList = player === 'nino' ? getWordsByLevel(level) : getDutchWords(level);
+        const isInLearningList = learningList.some(w => w.word === currentGuess);
+
+        if (!validList.includes(currentGuess) && !isInLearningList) {
+            showMessage('Niet in woordenlijst');
             triggerShake();
             return;
         }
@@ -212,9 +225,16 @@ function GameBoard({ player, onBackToHome }) {
                 <h1 className="game-title">
                     {player === 'nino' ? '🇩🇪 Nino leert Duits' : '🇳🇱 Johanna leert Nederlands'}
                 </h1>
-                <button className="stats-button" onClick={() => setShowStats(true)}>
-                    📊
-                </button>
+                <div className="header-actions">
+                    {!completedToday && gameStatus === 'playing' && (
+                        <button className="refresh-button" onClick={handleGiveUp} title="Nieuw woord">
+                            🔄
+                        </button>
+                    )}
+                    <button className="stats-button" onClick={() => setShowStats(true)}>
+                        📊
+                    </button>
+                </div>
             </div>
 
             <div className="game-info">
@@ -258,13 +278,7 @@ function GameBoard({ player, onBackToHome }) {
                     </div>
                 )}
 
-                {!completedToday && gameStatus === 'playing' && (
-                    <div className="game-actions">
-                        <button className="give-up-button" onClick={handleGiveUp}>
-                            Geef op (nieuw woord)
-                        </button>
-                    </div>
-                )}
+
 
                 <Keyboard
                     onKeyPress={handleKeyPress}

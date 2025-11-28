@@ -19,8 +19,13 @@ function HomePage({ onSelectPlayer }) {
         const germanIndex = getDailyWordIndex(today, 1, germanList.length);
         const dutchIndex = getDailyWordIndex(today, 1, dutchList.length);
 
-        setDailyGerman(germanList[germanIndex]);
-        setDailyDutch(dutchList[dutchIndex]);
+        // Pick a different word for the homepage preview (random but consistent for the day)
+        // We simply add an offset to the daily index
+        const previewGermanIndex = (germanIndex + 5) % germanList.length;
+        const previewDutchIndex = (dutchIndex + 5) % dutchList.length;
+
+        setDailyGerman(germanList[previewGermanIndex]);
+        setDailyDutch(dutchList[previewDutchIndex]);
 
         // Generate some random hidden words
         const randomWords = [
