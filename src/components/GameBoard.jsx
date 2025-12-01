@@ -201,7 +201,7 @@ function GameBoard({ player, onBackToHome }) {
         setCurrentGuess('');
         setGameStatus('playing');
 
-        showMessage('Nieuw woord! Probeer het opnieuw 💪');
+        showMessage(`Het woord was: ${currentWord}. Nieuw woord! 💪`);
     };
 
     const triggerShake = () => {
